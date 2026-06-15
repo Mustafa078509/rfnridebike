@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — RFN USA</title>
+<script>if(!localStorage.getItem('rfnLoggedIn'))window.location.href='login.html';</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f6f7;
+    --surface2: #ededf0;
+    --border: #e0e0e4;
+    --accent: #d81e25;
+    --accent2: #a8141a;
+    --accent-blue: #1d4ed8;
+    --accent-blue2: #1e3a8a;
+    --text: #16161a;
+    --muted: #6b6b73;
+    --danger: #c0392b;
+    --success: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 18px; align-items: center; }
+  .nav-link {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: var(--accent-blue); }
+  .nav-link.active { color: var(--accent-blue); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 72px);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  /* ── CART TABLE ── */
+  .cart-section { padding: 40px 0; }
+
+  .cart-empty {
+    text-align: center;
+    padding: 80px 20px;
+  }
+  .cart-empty-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    opacity: 0.3;
+  }
+  .cart-empty h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .cart-empty p { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 12px 32px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.15s;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 6px;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 10px 28px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.15s, border-color 0.15s;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 6px;
+  }
+  .btn-outline:hover { color: var(--text); border-color: var(--muted); }
+
+  /* ── CART ITEMS ── */
+  .cart-items { display: flex; flex-direction: column; gap: 2px; margin-bottom: 32px; }
+
+  .cart-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 20px;
+    transition: border-color 0.15s;
+    border-radius: 8px;
+  }
+  .cart-item:hover { border-color: rgba(216,30,37,0.3); }
+
+  .item-info {}
+  .item-bike {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .item-name { font-size: 14px; color: var(--text); font-weight: 400; margin-bottom: 4px; }
+  .item-code { font-size: 11px; color: var(--muted); font-family: 'Courier New', monospace; letter-spacing: 1px; }
+
+  .item-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .qty-btn {
+    background: var(--surface2);
+    border: none;
+    color: var(--text);
+    width: 32px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .qty-btn:hover { background: var(--accent); color: white; }
+  .qty-value {
+    min-width: 36px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    height: 36px;
+    line-height: 36px;
+    padding: 0 4px;
+  }
+
+  .remove-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .remove-btn:hover { color: var(--danger); border-color: var(--danger); background: rgba(192,57,43,0.08); }
+
+  @media(max-width:600px){
+    .cart-item {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+    }
+    .item-price { grid-column: 2; grid-row: 1; align-self: start; }
+    .qty-control { grid-column: 1; grid-row: 2; }
+    .remove-btn { grid-column: 2; grid-row: 2; }
+  }
+
+  /* ── SUMMARY ── */
+  .cart-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+  }
+  .summary-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-row:last-of-type { border-bottom: none; }
+  .summary-row.total {
+    padding-top: 16px;
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .summary-row.total .total-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent2);
+  }
+
+  .summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  /* ── ORDER FORM ── */
+  .order-form-section {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .order-form-section.visible { display: block; }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .form-subtitle { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media(max-width:600px){ .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  input, textarea, select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  textarea { resize: vertical; min-height: 100px; }
+  select option { background: var(--surface); }
+
+  .order-items-preview {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .order-items-preview strong { color: var(--text); display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .preview-item { padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .preview-item:last-child { border-bottom: none; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--success);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    z-index: 9999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; } }
+  .footer-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .footer-inner p, .footer-inner a {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    display: block;
+    text-decoration: none;
+  }
+  .footer-inner a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <a class='nav-brand' href='/'><img src="/assets/rfn-logo.png" alt="RFN USA" style="height:26px;width:auto;display:block"></a>
+  <div class="nav-links">
+    <a class='nav-link' href='/'>Home</a>
+    <a class='nav-link' href='/#models'>Parts</a>
+    <a class='nav-link active' href='/cart'>Cart 🛒 <span class="cart-count">0</span></a>
+    <a href="#" class="nav-link" onclick="logout();return false;">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-eyebrow">RFN USA · Parts Order</div>
+    <h1 class="page-title">Your Cart</h1>
+  </div>
+
+  <!-- CART SECTION -->
+  <div class="cart-section">
+
+    <!-- EMPTY STATE -->
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <h2>Cart is Empty</h2>
+      <p>Browse the RFN parts catalog and add items to your cart.</p>
+      <a class='btn-primary' href='/#models'>Browse Parts</a>
+    </div>
+
+    <!-- CART CONTENT (shown when items exist) -->
+    <div id="cartContent" style="display:none;">
+      <div class="cart-items" id="cartItems"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;">
+        <div>
+          <a class='btn-outline' href='/#models'>← Continue Shopping</a>
+        </div>
+        <div class="cart-summary">
+          <div class="summary-title">Order Summary</div>
+          <div class="summary-row">
+            <span>Subtotal (<span id="itemCount">0</span> items)</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span style="color:var(--accent2);">Calculated at checkout</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span class="total-amount" id="totalAmount">$0.00</span>
+          </div>
+          <div class="summary-actions">
+            <button class="btn-primary" id="proceedBtn">Proceed to Order →</button>
+            <button class="btn-outline" id="clearCartBtn">Clear Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER FORM -->
+      <div class="order-form-section" id="orderForm">
+        <div class="form-title">Contact &amp; Shipping</div>
+        <p class="form-subtitle">Fill in your details and we'll get back to you to confirm your order and shipping costs.</p>
+
+        <div class="order-items-preview" id="orderPreview">
+          <strong>Order Items</strong>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="form-group full">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" name="address" placeholder="123 Main St" required>
+            </div>
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" name="city" placeholder="Houston" required>
+            </div>
+            <div class="form-group">
+              <label for="province">State *</label>
+              <input type="text" id="province" name="province" placeholder="Texas" required>
+            </div>
+            <div class="form-group">
+              <label for="postal">ZIP Code *</label>
+              <input type="text" id="postal" name="postal" placeholder="77036" required>
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <select id="country" name="country">
+                <option value="US">United States</option>
+                <option value="CA">Canada</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="notes">Order Notes</label>
+              <textarea id="notes" name="notes" placeholder="Any special instructions or questions about your order..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;padding:16px;font-size:13px;border-radius:8px;">
+            Submit Order Request →
+          </button>
+          <p style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center;">
+            This submits an order inquiry. A team member will contact you to confirm availability and shipping.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-label">Contact</div>
+      <p>9300 Harwin Dr. Suite C<br>Houston, TX 77036</p>
+      <a href="mailto:sales@rfn-usa.com">sales@rfn-usa.com</a>
+    </div>
+    <div>
+      <div class="footer-label">Shop</div>
+      <a href="https://www.rfn-usa.com/shop" target="_blank">Shop RFN USA →</a>
+      <a href="https://www.rfn-usa.com/bikes" target="_blank">View Bikes →</a>
+    </div>
+    <div>
+      <div class="footer-label">Follow</div>
+      <a href="https://www.facebook.com/profile.php?id=100093047587560" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/rfnbikesusa/" target="_blank">Instagram</a>
+      <a href="https://www.youtube.com/@RFN-USA" target="_blank">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function getCart(){ return JSON.parse(localStorage.getItem('rfnCart') || '[]'); }
+  function saveCart(cart){ localStorage.setItem('rfnCart', JSON.stringify(cart)); }
+  function fmt(n){ return '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function updateNavCount(){
+    const total = getCart().reduce((s,i) => s + (i.qty||1), 0);
+    document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+  }
+
+  function renderCart(){
+    const cart = getCart();
+    const empty = document.getElementById('cartEmpty');
+    const content = document.getElementById('cartContent');
+
+    if(cart.length === 0){
+      empty.style.display = 'block';
+      content.style.display = 'none';
+      return;
+    }
+
+    empty.style.display = 'none';
+    content.style.display = 'block';
+
+    const itemsEl = document.getElementById('cartItems');
+    itemsEl.innerHTML = '';
+
+    let subtotal = 0;
+    let totalQty = 0;
+
+    cart.forEach((item, idx) => {
+      const lineTotal = (item.price || 0) * (item.qty || 1);
+      subtotal += lineTotal;
+      totalQty += (item.qty || 1);
+
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div class="item-info">
+          <div class="item-bike">${item.bike || 'RFN Part'}</div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-code">${item.code}</div>
+        </div>
+        <div class="item-price">${fmt(lineTotal)}</div>
+        <div class="qty-control">
+          <button class="qty-btn" data-idx="${idx}" data-action="dec">−</button>
+          <div class="qty-value">${item.qty || 1}</div>
+          <button class="qty-btn" data-idx="${idx}" data-action="inc">+</button>
+        </div>
+        <button class="remove-btn" data-idx="${idx}" title="Remove item">×</button>
+      `;
+      itemsEl.appendChild(row);
+    });
+
+    document.getElementById('itemCount').textContent = totalQty;
+    document.getElementById('subtotal').textContent = fmt(subtotal);
+    document.getElementById('totalAmount').textContent = fmt(subtotal);
+
+    updateNavCount();
+
+    // Build order preview for form
+    const preview = document.getElementById('orderPreview');
+    let previewHtml = '<strong>Order Items</strong>';
+    cart.forEach(item => {
+      previewHtml += `<div class="preview-item">${item.qty}× ${item.name} (${item.code}) — ${fmt((item.price||0)*(item.qty||1))}</div>`;
+    });
+    previewHtml += `<div style="margin-top:10px;font-weight:500;color:var(--text);">Total: ${fmt(subtotal)}</div>`;
+    preview.innerHTML = previewHtml;
+  }
+
+  // Event delegation for qty/remove buttons
+  document.getElementById('cartItems')?.addEventListener('click', function(e){
+    const btn = e.target.closest('[data-idx]');
+    if(!btn) return;
+    const idx = parseInt(btn.dataset.idx);
+    const cart = getCart();
+    if(btn.dataset.action === 'inc'){
+      cart[idx].qty = (cart[idx].qty || 1) + 1;
+    } else if(btn.dataset.action === 'dec'){
+      cart[idx].qty = (cart[idx].qty || 1) - 1;
+      if(cart[idx].qty <= 0) cart.splice(idx, 1);
+    } else if(btn.classList.contains('remove-btn')){
+      cart.splice(idx, 1);
+      showToast('Item removed from cart');
+    }
+    saveCart(cart);
+    renderCart();
+  });
+
+  document.getElementById('clearCartBtn')?.addEventListener('click', function(){
+    if(confirm('Clear all items from cart?')){
+      saveCart([]);
+      renderCart();
+      showToast('Cart cleared');
+    }
+  });
+
+  document.getElementById('proceedBtn')?.addEventListener('click', function(){
+    const form = document.getElementById('orderForm');
+    form.classList.add('visible');
+    form.scrollIntoView({behavior:'smooth', block:'start'});
+    this.textContent = 'Order Form Below ↓';
+  });
+
+  document.getElementById('contactForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    const cart = getCart();
+    if(cart.length === 0){ alert('Your cart is empty.'); return; }
+
+    const data = {
+      firstName: document.getElementById('firstName').value.trim(),
+      lastName: document.getElementById('lastName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      province: document.getElementById('province').value.trim(),
+      postal: document.getElementById('postal').value.trim(),
+      country: document.getElementById('country').value,
+      notes: document.getElementById('notes').value.trim(),
+    };
+
+    const required = ['firstName','lastName','email','address','city','province','postal'];
+    for(const field of required){
+      if(!data[field]){
+        alert('Please fill in all required fields.');
+        document.getElementById(field)?.focus();
+        return;
+      }
+    }
+
+    const subtotal = cart.reduce((s,i) => s + (i.price||0)*(i.qty||1), 0);
+    const itemsList = cart.map(i => `${i.qty}x ${i.name} (${i.code}) - ${fmt((i.price||0)*(i.qty||1))}`).join('\n');
+
+    const mailto = `mailto:sales@rfn-usa.com`
+      + `?subject=${encodeURIComponent('RFN Parts Order Request — ' + data.firstName + ' ' + data.lastName)}`
+      + `&body=${encodeURIComponent(
+          `Name: ${data.firstName} ${data.lastName}\n`
+        + `Email: ${data.email}\n`
+        + `Phone: ${data.phone || 'N/A'}\n\n`
+        + `Shipping Address:\n${data.address}\n${data.city}, ${data.province} ${data.postal}\n${data.country}\n\n`
+        + `Order Items:\n${itemsList}\n\n`
+        + `Order Total: ${fmt(subtotal)}\n\n`
+        + (data.notes ? `Notes:\n${data.notes}` : '')
+      )}`;
+
+    const a = document.createElement('a');
+    a.href = mailto;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('Opening email client with your order…');
+  });
+
+  renderCart();
+})();
+
+function logout(){
+  localStorage.removeItem('rfnLoggedIn');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>

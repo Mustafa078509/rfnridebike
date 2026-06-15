@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFN Warrior SX-700 — Parts Catalog | RFN USA</title>
+<script>if(!localStorage.getItem('rfnLoggedIn'))window.location.href='login.html';</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f6f7;
+    --surface2: #ededf0;
+    --border: #e0e0e4;
+    --accent: #d81e25;
+    --accent2: #a8141a;
+    --accent-blue: #1d4ed8;
+    --accent-blue2: #1e3a8a;
+    --text: #16161a;
+    --muted: #6b6b73;
+    --sold: #e6e6ea;
+    --sold-text: #9a9aa2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 18px; align-items: center; }
+  .nav-link {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: var(--accent-blue); }
+  .nav-link.active { color: var(--accent-blue); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #ffffff 0%, #eaf0fd 45%, #fbdedd 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 48px;
+    overflow: hidden;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+  .hero::before {
+    content: 'ARES';
+    position: absolute;
+    right: -20px;
+    top: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px;
+    color: rgba(216, 30, 37, 0.04);
+    letter-spacing: -5px;
+    pointer-events: none;
+    line-height: 1;
+  }
+  @media(max-width:768px){ .hero::before{font-size:120px!important} }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(70px, 10vw, 140px);
+    letter-spacing: 3px;
+    line-height: 0.92;
+    color: var(--text);
+  }
+  .hero h1 span { color: var(--accent-blue); }
+  .hero-sub {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    max-width: 480px;
+  }
+  .hero-badge {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── SEARCH ── */
+  .search-box { max-width: 700px; margin: 40px auto; }
+  .search-box input {
+    width: 100%;
+    padding: 18px 24px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 14px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box input::placeholder { color: var(--muted); }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 860px) { .section-header { grid-template-columns: 1fr; } }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+    line-height: 1;
+    color: var(--text);
+  }
+  @media(max-width:768px){ .section-title{font-size:32px!important} }
+  .section-title span {
+    display: block;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .section-img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    filter: brightness(0.85) contrast(1.1);
+    display: block;
+  }
+
+  /* ── PARTS GRID ── */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  @media(max-width:768px){ .parts-grid{grid-template-columns:1fr!important} }
+
+  .part-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .part-card:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(216,30,37,.25);
+  }
+  .part-card.sold-out {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .part-num {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .part-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .part-code {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    font-family: 'Courier New', monospace;
+  }
+  .part-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .part-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--accent2);
+  }
+  .part-card.sold-out .part-price { color: var(--sold-text); }
+  .sold-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sold-text);
+    border: 1px solid var(--sold);
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+  .add-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.15s;
+    border-radius: 4px;
+  }
+  .add-btn:hover { background: var(--accent2); }
+
+  /* ── PARTS LIST ── */
+  .parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .part-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 20px;
+    transition: border-color 0.15s;
+  }
+  .part-row:hover { border-color: var(--accent); }
+  .part-row.sold-out { opacity: 0.5; }
+  .part-row .part-num { font-size: 11px; }
+  .part-row .part-name { font-size: 13px; }
+  .part-row .part-price { font-size: 20px; }
+
+  /* ── STICKERS ── */
+  .stickers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px;
+  }
+  .sticker-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.15s;
+    cursor: pointer;
+  }
+  .sticker-card:hover { border-color: var(--accent); }
+  .sticker-swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    border: 2px solid var(--border);
+  }
+  .sticker-name { font-size: 12px; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+  .sticker-price { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--accent2); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    margin-top: 20px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; } }
+  .footer-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .footer-inner p, .footer-inner a {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    display: block;
+    text-decoration: none;
+  }
+  .footer-inner a:hover { color: var(--text); }
+
+  @media(max-width:768px){ .hero{padding:40px 20px} }
+
+  /* ── HERO PHOTO ── */
+  .hero::before { content: 'SX700'; }
+  .hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:32px; align-items:center; width:100%; }
+  @media(max-width:860px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero-photo { width:100%; height:auto; max-height:360px; object-fit:contain; filter:drop-shadow(0 18px 36px rgba(0,0,0,.18)); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <a class='nav-brand' href='/'><img src="/assets/rfn-logo.png" alt="RFN USA" style="height:26px;width:auto;display:block"></a>
+  <div class="nav-links">
+    <a class='nav-link' href='/'>Home</a>
+    <a class='nav-link active' href='/#models'>Parts</a>
+    <a class='nav-link cart-link' href='/cart'>Cart 🛒 <span class="cart-count">0</span></a>
+    <a href="#" class="nav-link" onclick="logout();return false;">Logout</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Official Parts Catalog · RFN USA</div>
+        <h1>RFN WARRIOR<br><span>SX-700</span></h1>
+        <p class="hero-sub">Complete exploded-view parts reference for the RFN Warrior SX-700 electric dirt bike. Order genuine OEM components direct from RFN USA.</p>
+        <div class="hero-badge">Electric · 36V System</div>
+      </div>
+      <img class="hero-photo" src="https://www.apollomotors.ca/assets/img/products/gallery_top/SX700-410-1.jpg" alt="RFN Warrior SX-700" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search part number or description...">
+  </div>
+</div>
+
+<!-- 01 FORKS AND FENDER -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title"><span>01 / Parts</span>FORKS AND FENDER</div></div>
+      <img class="section-img" src="https://www.tomrev.com/assets/images/plans/10496-forks-and-fender.jpg" alt="FORKS AND FENDER Diagram" loading="lazy">
+    </div>
+    <div class="parts-grid">
+      <div class="part-card sold-out"><div class="part-num">#1</div><div class="part-name">Handlebar riser (upper + Bottom)</div><div class="part-code">E700-008</div><div class="part-footer"><div class="part-price">$29.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card sold-out"><div class="part-num">#2</div><div class="part-name">Tripple clamp (upper + bottom)</div><div class="part-code">E700-009</div><div class="part-footer"><div class="part-price">$19.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#3</div><div class="part-name">Forks set</div><div class="part-code">E500-018</div><div class="part-footer"><div class="part-price">$107.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#4</div><div class="part-name">Front fender Black</div><div class="part-code">E250-040-BK</div><div class="part-footer"><div class="part-price">$5.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#5</div><div class="part-name">Front fender Blue</div><div class="part-code">E250-040-BL</div><div class="part-footer"><div class="part-price">$5.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#6</div><div class="part-name">Front fender Red</div><div class="part-code">E250-040-RD</div><div class="part-footer"><div class="part-price">$5.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#7</div><div class="part-name">Number plate black</div><div class="part-code">E250-041-BK</div><div class="part-footer"><div class="part-price">$3.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 FRAME, SEAT AND PLASTICS -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title"><span>02 / Parts</span>FRAME, SEAT AND PLASTICS</div></div>
+      <img class="section-img" src="https://www.tomrev.com/assets/images/plans/89186-frame-seat-and-plastics-500w.jpg" alt="FRAME, SEAT AND PLASTICS Diagram" loading="lazy">
+    </div>
+    <div class="parts-grid">
+      <div class="part-card"><div class="part-num">#1</div><div class="part-name">Seat black</div><div class="part-code">E250-014</div><div class="part-footer"><div class="part-price">$28.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#2</div><div class="part-name">Screws and nuts</div><div class="part-code">E250-015</div><div class="part-footer"><div class="part-price">$3.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card sold-out"><div class="part-num">#3</div><div class="part-name">Front plastic black</div><div class="part-code">E250-016-BK</div><div class="part-footer"><div class="part-price">$29.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card sold-out"><div class="part-num">#4</div><div class="part-name">Front plastic blue</div><div class="part-code">E250-016-BL</div><div class="part-footer"><div class="part-price">$29.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card sold-out"><div class="part-num">#5</div><div class="part-name">Front plastic Red</div><div class="part-code">E250-016-RD</div><div class="part-footer"><div class="part-price">$29.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#6</div><div class="part-name">Head parts</div><div class="part-code">E250-017</div><div class="part-footer"><div class="part-price">$12.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#7</div><div class="part-name">Speed limiting switch</div><div class="part-code">E250-018</div><div class="part-footer"><div class="part-price">$4.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#8</div><div class="part-name">Motor sides plastic set</div><div class="part-code">E250-019</div><div class="part-footer"><div class="part-price">$12.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card sold-out"><div class="part-num">#9</div><div class="part-name">CNC Footrest assy</div><div class="part-code">E700-002</div><div class="part-footer"><div class="part-price">$39.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#10</div><div class="part-name">Undershield</div><div class="part-code">E250-021</div><div class="part-footer"><div class="part-price">$6.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card sold-out"><div class="part-num">#11</div><div class="part-name">Battery 36V 7.5AH</div><div class="part-code">E700-005</div><div class="part-footer"><div class="part-price">$399.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#12</div><div class="part-name">Kickstand</div><div class="part-code">E250-023</div><div class="part-footer"><div class="part-price">$10.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#13</div><div class="part-name">Rear fender</div><div class="part-code">E250-024</div><div class="part-footer"><div class="part-price">$5.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#14</div><div class="part-name">Controller E500</div><div class="part-code">E500-014</div><div class="part-footer"><div class="part-price">$137.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#15</div><div class="part-name">Rear mud guard black</div><div class="part-code">E250-026</div><div class="part-footer"><div class="part-price">$13.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#16</div><div class="part-name">Side circle Black</div><div class="part-code">E250-027-BK</div><div class="part-footer"><div class="part-price">$3.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card sold-out"><div class="part-num">#17</div><div class="part-name">Side circle transparent</div><div class="part-code">E700-006</div><div class="part-footer"><div class="part-price">$4.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#18</div><div class="part-name">Side circle Blue</div><div class="part-code">E250-027-BL</div><div class="part-footer"><div class="part-price">$3.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#19</div><div class="part-name">Side circle red</div><div class="part-code">E250-027-RD</div><div class="part-footer"><div class="part-price">$3.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#20</div><div class="part-name">Sticker black</div><div class="part-code">E500-019</div><div class="part-footer"><div class="part-price">$46.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#21</div><div class="part-name">Sticker Blue</div><div class="part-code">E500-020</div><div class="part-footer"><div class="part-price">$46.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#22</div><div class="part-name">Sticker Red</div><div class="part-code">E500-021</div><div class="part-footer"><div class="part-price">$46.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card sold-out"><div class="part-num">#23</div><div class="part-name">Side lamp panel</div><div class="part-code">E700-004</div><div class="part-footer"><div class="part-price">$29.99</div><span class="sold-tag">Sold Out</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 FRONT WHEEL -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title"><span>03 / Parts</span>FRONT WHEEL</div></div>
+      <img class="section-img" src="https://www.tomrev.com/assets/images/plans/33512-front-wheel-500w.jpg" alt="FRONT WHEEL Diagram" loading="lazy">
+    </div>
+    <div class="parts-grid">
+      <div class="part-card"><div class="part-num">#1</div><div class="part-name">Front axle</div><div class="part-code">E500-004</div><div class="part-footer"><div class="part-price">$17.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#2</div><div class="part-name">Front brake disc + bolts</div><div class="part-code">E500-005</div><div class="part-footer"><div class="part-price">$14.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#3</div><div class="part-name">Complete front wheel</div><div class="part-code">E500-006</div><div class="part-footer"><div class="part-price">$111.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#4</div><div class="part-name">Front tire</div><div class="part-code">E500-007</div><div class="part-footer"><div class="part-price">$25.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#5</div><div class="part-name">TIRE TUBE 14x1.75</div><div class="part-code">E500-023</div><div class="part-footer"><div class="part-price">$21.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 HANDLEBAR AND BRAKES -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title"><span>04 / Parts</span>HANDLEBAR AND BRAKES</div></div>
+      <img class="section-img" src="https://www.tomrev.com/assets/images/plans/89971-handlebar-and-brakes-500w.jpg" alt="HANDLEBAR AND BRAKES Diagram" loading="lazy">
+    </div>
+    <div class="parts-grid">
+      <div class="part-card sold-out"><div class="part-num">#1</div><div class="part-name">High handlebar</div><div class="part-code">E700-001</div><div class="part-footer"><div class="part-price">$39.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#2</div><div class="part-name">Rear brake assy</div><div class="part-code">E500-001</div><div class="part-footer"><div class="part-price">$113.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#3</div><div class="part-name">Front brake assy</div><div class="part-code">E500-002</div><div class="part-footer"><div class="part-price">$109.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#4</div><div class="part-name">Safety switch</div><div class="part-code">E500-003</div><div class="part-footer"><div class="part-price">$28.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#5</div><div class="part-name">Grip L</div><div class="part-code">E250-004</div><div class="part-footer"><div class="part-price">$6.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#6</div><div class="part-name">Throttle</div><div class="part-code">E250-001</div><div class="part-footer"><div class="part-price">$39.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 REAR SWING ARM, REAR SHOCK AND ELECTRIC COMPONENTS -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title"><span>05 / Parts</span>REAR SWING ARM, REAR SHOCK AND ELECTRIC COMPONENTS</div></div>
+      <img class="section-img" src="https://www.tomrev.com/assets/images/plans/49777-rear-swing-arm-rear-shock-and-motor.jpg" alt="REAR SWING ARM, REAR SHOCK AND ELECTRIC COMPONENTS Diagram" loading="lazy">
+    </div>
+    <div class="parts-grid">
+      <div class="part-card sold-out"><div class="part-num">#1</div><div class="part-name">Motor</div><div class="part-code">E500-015</div><div class="part-footer"><div class="part-price">$267.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card sold-out"><div class="part-num">#2</div><div class="part-name">Fast Ace rear shock</div><div class="part-code">E700-007</div><div class="part-footer"><div class="part-price">$169.99</div><span class="sold-tag">Sold Out</span></div></div>
+      <div class="part-card"><div class="part-num">#3</div><div class="part-name">Rear swing arm</div><div class="part-code">E250-030</div><div class="part-footer"><div class="part-price">$83.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#4</div><div class="part-name">Rear swing arm protective cover</div><div class="part-code">E250-031</div><div class="part-footer"><div class="part-price">$6.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#5</div><div class="part-name">Chain</div><div class="part-code">E500-016</div><div class="part-footer"><div class="part-price">$16.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#6</div><div class="part-name">Chain cover</div><div class="part-code">E250-033</div><div class="part-footer"><div class="part-price">$7.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#7</div><div class="part-name">Rear swing arm centre shaft</div><div class="part-code">E250-034</div><div class="part-footer"><div class="part-price">$30.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#8</div><div class="part-name">CHARGER SX500</div><div class="part-code">E500-017</div><div class="part-footer"><div class="part-price">$126.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 REAR WHEEL -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title"><span>06 / Parts</span>REAR WHEEL</div></div>
+      <img class="section-img" src="https://www.tomrev.com/assets/images/plans/69008-rear-wheel-1.jpg" alt="REAR WHEEL Diagram" loading="lazy">
+    </div>
+    <div class="parts-grid">
+      <div class="part-card"><div class="part-num">#1</div><div class="part-name">Rear rim axle</div><div class="part-code">E250-009</div><div class="part-footer"><div class="part-price">$8.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#2</div><div class="part-name">Chain puller</div><div class="part-code">E250-010</div><div class="part-footer"><div class="part-price">$3.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#3</div><div class="part-name">Disc brake holder</div><div class="part-code">E250-011</div><div class="part-footer"><div class="part-price">$5.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#4</div><div class="part-name">Rear sprocket</div><div class="part-code">E500-009</div><div class="part-footer"><div class="part-price">$8.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#5</div><div class="part-name">Complete rear wheel</div><div class="part-code">E500-010</div><div class="part-footer"><div class="part-price">$111.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#6</div><div class="part-name">Rear tire</div><div class="part-code">E500-011</div><div class="part-footer"><div class="part-price">$25.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#7</div><div class="part-name">Front brake disc + bolts</div><div class="part-code">E500-005</div><div class="part-footer"><div class="part-price">$14.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#8</div><div class="part-name">TIRE TUBE 14x1.75</div><div class="part-code">E500-023</div><div class="part-footer"><div class="part-price">$21.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+      <div class="part-card"><div class="part-num">#9</div><div class="part-name">TRAINING WHEELS WARRIOR</div><div class="part-code">303015015001</div><div class="part-footer"><div class="part-price">$99.99</div><button type="button" class="add-btn">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-label">Contact</div>
+      <p>9300 Harwin Dr. Suite C<br>Houston, TX 77036</p>
+      <a href="mailto:sales@rfn-usa.com">sales@rfn-usa.com</a>
+    </div>
+    <div>
+      <div class="footer-label">Shop</div>
+      <a href="https://www.rfn-usa.com/shop" target="_blank">Shop RFN USA →</a>
+      <a href="https://www.rfn-usa.com/bikes" target="_blank">View Bikes →</a>
+    </div>
+    <div>
+      <div class="footer-label">Follow</div>
+      <a href="https://www.facebook.com/profile.php?id=100093047587560" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/rfnbikesusa/" target="_blank">Instagram</a>
+      <a href="https://www.youtube.com/@RFN-USA" target="_blank">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const BIKE_NAME = "RFN Warrior SX-700";
+
+  function moneyToNumber(text){ return Number(String(text||'0').replace(/[^0-9.]/g,'')) || 0; }
+  function getCart(){ return JSON.parse(localStorage.getItem('rfnCart') || '[]'); }
+  function saveCart(cart){ localStorage.setItem('rfnCart', JSON.stringify(cart)); updateCartCount(); }
+  function updateCartCount(){
+    const total = getCart().reduce((sum,item) => sum + (item.qty||1), 0);
+    document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+    document.querySelectorAll('.cart-link').forEach(a => {
+      a.textContent = 'Cart 🛒 ' + total;
+    });
+  }
+
+  document.getElementById('searchInput')?.addEventListener('keyup', function(){
+    const value = this.value.toLowerCase();
+    document.querySelectorAll('.part-card,.part-row').forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(value) ? '' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      const card = btn.closest('.part-card,.part-row');
+      const name = card?.querySelector('.part-name')?.textContent.trim() || 'RFN Part';
+      const code = card?.querySelector('.part-code')?.textContent.trim() || '';
+      const priceText = card?.querySelector('.part-price')?.textContent.trim() || '$0.00';
+      const price = moneyToNumber(priceText);
+      const id = BIKE_NAME + '-' + (code || name);
+      const cart = getCart();
+      const existing = cart.find(i => i.id === id);
+      if(existing){ existing.qty += 1; }
+      else { cart.push({id, bike:BIKE_NAME, name, code, price, qty:1}); }
+      saveCart(cart);
+      btn.textContent = 'Added ✓';
+      setTimeout(() => btn.textContent = 'Add to Cart', 900);
+    });
+  });
+
+  updateCartCount();
+})();
+
+function logout(){
+  localStorage.removeItem('rfnLoggedIn');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>
